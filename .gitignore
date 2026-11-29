@@ -1,0 +1,6 @@
+# Build output / local clutter. The .kiro/ directory is intentionally NOT
+# ignored: the Kiro spec, steering files and hooks are part of the submission.
+.DS_Store
+node_modules/
+dist/
+*.log
