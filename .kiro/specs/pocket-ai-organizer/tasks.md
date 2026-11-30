@@ -12,30 +12,30 @@ in Kiro on the author's machine. Each task references its requirements.
 - [x] Write steering files: product, tech, structure
 - [x] Write agent hook config for task extraction + daily briefing
 - [x] Draft `docs/kiro-usage.md`
-- [ ] Confirm GitHub repo name (`pocket-ai-organizer` suggested)
-- [ ] Create the public GitHub repo (author's machine, new repo, 2026-10-30
+- [x] Confirm GitHub repo name (`pocket-ai-organizer` suggested)
+- [x] Create the public GitHub repo (author's machine, new repo, 2026-10-30
       to 2026-12-04 window)
 
 ## Day 2 — Mon Nov 30: core UI + local storage
 
-- [ ] `index.html`: three-column shell, add-forms, briefing panel, model
+- [x] `index.html`: three-column shell, add-forms, briefing panel, model
       status indicator
       _Requirements: 1.1, 1.2, 1.3_
-- [ ] `style.css`: Palm-style UI, responsive stacking below 720px
+- [x] `style.css`: Palm-style UI, responsive stacking below 720px
       _Requirements: 1.2_
-- [ ] `app.js` store: IndexedDB wrapper, `notes` / `tasks` / `events`
+- [x] `app.js` store: IndexedDB wrapper, `notes` / `tasks` / `events`
       object stores, CRUD for all three
       _Requirements: 2.1, 2.2, 2.3_
-- [ ] Notes CRUD in the UI (add / edit / delete, updatedAt handling)
+- [x] Notes CRUD in the UI (add / edit / delete, updatedAt handling)
       _Requirements: 3.1, 3.2, 3.3_
-- [ ] Tasks CRUD in the UI (add / toggle done / delete; incomplete first,
+- [x] Tasks CRUD in the UI (add / toggle done / delete; incomplete first,
       ordered by due date)
       _Requirements: 4.1, 4.2, 4.3_
-- [ ] Schedule CRUD in the UI (add / delete; ordered by date then time,
+- [x] Schedule CRUD in the UI (add / delete; ordered by date then time,
       today highlighted)
       _Requirements: 5.1, 5.2, 5.3_
-- [ ] Fresh-load persistence check: add one item per column, reload, verify
-- [ ] Offline check: load once online, go offline, reload, verify CRUD works
+- [x] Fresh-load persistence check: add one item per column, reload, verify
+- [x] Offline check: load once online, go offline, reload, verify CRUD works
 
 ## Day 3 — Tue Dec 1: on-device agent
 

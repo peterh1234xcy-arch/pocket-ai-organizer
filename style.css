@@ -1,0 +1,276 @@
+/* Pocket AI Organizer — Palm-style UI.
+   Warm paper background, ink text, one muted teal accent. Square corners,
+   hairline borders, small dense controls: the PDA look, minus the stylus. */
+
+:root {
+  --paper: #e9e6da;
+  --surface: #fbfaf5;
+  --surface-raised: #f2f0e6;
+  --ink: #2b2b26;
+  --ink-muted: #6b675c;
+  --line: #c9c4b2;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --today: #fdf3d7;
+  --danger: #a33b2e;
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 0 16px 32px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header */
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.app-title h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.model-status {
+  font-size: 12px;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+}
+
+button:hover { filter: brightness(1.1); }
+
+button.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+button.danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--line);
+}
+
+/* Banner + briefing */
+
+.banner {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: var(--today);
+  border: 1px solid #d9c27a;
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+.briefing-panel {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.briefing-panel h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.briefing-panel p { margin: 0; }
+
+.briefing-source {
+  margin-top: 8px !important;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Three columns */
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.column {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.column h2 {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+}
+
+/* Add forms */
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.add-form label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.add-form input,
+.add-form textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  width: 100%;
+}
+
+.add-form input:focus,
+.add-form textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  background: var(--surface);
+}
+
+.add-form button { align-self: flex-start; }
+
+/* Item lists */
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  padding: 8px 10px;
+}
+
+.item.today {
+  background: var(--today);
+  border-left: 4px solid var(--accent);
+}
+
+.item-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.item-body {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.item-meta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.item-actions button {
+  padding: 3px 8px;
+  font-size: 13px;
+}
+
+.item.done .item-title {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.item-edit input,
+.item-edit textarea {
+  font: inherit;
+  width: 100%;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  margin-bottom: 6px;
+}
+
+.empty-state {
+  color: var(--ink-muted);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.app-footer {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Narrow screens: stack the columns vertically, Notes first. */
+
+@media (max-width: 720px) {
+  body { padding: 0 10px 24px; }
+
+  .columns { grid-template-columns: 1fr; }
+
+  .app-header { flex-direction: column; align-items: flex-start; }
+}

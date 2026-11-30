@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket AI Organizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="app-title">
+    <h1>Pocket AI Organizer</h1>
+    <p class="tagline">Your day, on one page. Notes, tasks, schedule — stored on this device only.</p>
+  </div>
+  <div class="header-actions">
+    <span id="model-status" class="model-status" title="On-device model status">Model: not loaded</span>
+    <button id="briefing-button" type="button">Today&rsquo;s briefing</button>
+  </div>
+</header>
+
+<div id="db-banner" class="banner" hidden>
+  Local storage is unavailable in this browser, so changes will only last for
+  this session. Your notes, tasks, and events are kept in memory until you
+  close the page.
+</div>
+
+<section id="briefing-panel" class="briefing-panel" aria-label="Daily briefing">
+  <h2>Daily briefing</h2>
+  <p id="briefing-text">The on-device agent arrives on Day 3. Tap &ldquo;Today&rsquo;s briefing&rdquo; then to get
+  today&rsquo;s to-dos and schedule in one place.</p>
+  <p id="briefing-source" class="briefing-source" hidden></p>
+</section>
+
+<main class="columns">
+  <section class="column" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Notes</h2>
+    <form id="note-form" class="add-form">
+      <label for="note-title">Title</label>
+      <input id="note-title" name="title" type="text" placeholder="Note title" required maxlength="200">
+      <label for="note-body">Body</label>
+      <textarea id="note-body" name="body" rows="3" placeholder="Write it down&hellip;"></textarea>
+      <button type="submit">Add note</button>
+    </form>
+    <ul id="notes-list" class="item-list"></ul>
+    <p class="empty-state" id="notes-empty" hidden>No notes yet. Add your first one above.</p>
+  </section>
+
+  <section class="column" aria-labelledby="tasks-heading">
+    <h2 id="tasks-heading">Tasks</h2>
+    <form id="task-form" class="add-form">
+      <label for="task-title">Task</label>
+      <input id="task-title" name="title" type="text" placeholder="What needs doing?" required maxlength="200">
+      <label for="task-due">Due date</label>
+      <input id="task-due" name="dueDate" type="date">
+      <button type="submit">Add task</button>
+    </form>
+    <ul id="tasks-list" class="item-list"></ul>
+    <p class="empty-state" id="tasks-empty" hidden>No tasks yet. Add your first one above.</p>
+  </section>
+
+  <section class="column" aria-labelledby="events-heading">
+    <h2 id="events-heading">Schedule</h2>
+    <form id="event-form" class="add-form">
+      <label for="event-title">Event</label>
+      <input id="event-title" name="title" type="text" placeholder="What&rsquo;s happening?" required maxlength="200">
+      <label for="event-date">Date</label>
+      <input id="event-date" name="date" type="date" required>
+      <label for="event-time">Time</label>
+      <input id="event-time" name="time" type="time">
+      <button type="submit">Add event</button>
+    </form>
+    <ul id="events-list" class="item-list"></ul>
+    <p class="empty-state" id="events-empty" hidden>No events yet. Add your first one above.</p>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>Local-first: everything on this page lives in this browser&rsquo;s IndexedDB.
+  Nothing is sent to any server.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
