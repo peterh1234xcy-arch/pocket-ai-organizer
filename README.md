@@ -5,7 +5,7 @@ with notes, tasks, and schedule, local-first, with a small on-device agent.
 No account, no sync, no server, no cloud model calls.
 
 Built for **Kiroween 2026**, category **Resurrection**.
-Live demo: _(GitHub Pages link goes here after the Dec 2 deploy)_
+Live demo: https://peterh1234xcy-arch.github.io/pocket-ai-organizer/
 Demo video: _(public YouTube link, under 3 minutes, goes here after Dec 3)_
 
 ## What it is
@@ -78,10 +78,12 @@ pocket-ai-organizer/
 
 ## Kiro
 
-This project was built with [Kiro](https://kiro.dev). The spec
-(`.kiro/specs/pocket-ai-organizer/`), steering files (`.kiro/steering/`),
-and the agent hook (`.kiro/hooks/`) are part of the repo — see
-[`docs/kiro-usage.md`](docs/kiro-usage.md) for how Kiro was used.
+This project was planned with [Kiro](https://kiro.dev)'s spec-driven
+workflow: the spec (`.kiro/specs/pocket-ai-organizer/`), steering files
+(`.kiro/steering/`), and the agent hook (`.kiro/hooks/`) are part of the
+repo. The implementation itself was built locally from that spec, because
+the Kiro account was suspended before any Kiro build session could run —
+see [`docs/kiro-usage.md`](docs/kiro-usage.md) for the honest record.
 
 ## License
 

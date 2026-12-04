@@ -1,7 +1,8 @@
 /* Pocket AI Organizer — Day 2: UI + IndexedDB store.
    No framework, no build step. The store layer never touches the DOM and
    the UI layer never touches IndexedDB directly. The on-device agent
-   (agent.js, Day 3) is not loaded here. */
+   (agent.js, Day 3) is loaded by index.html before this file and reached
+   here as window.PocketAgent. */
 
 'use strict';
 
@@ -228,6 +229,7 @@ function renderNotes(notes) {
       (note.body ? '<p class="item-body">' + escapeHtml(note.body) + '</p>' : '') +
       '<p class="item-meta">Updated ' + escapeHtml(new Date(note.updatedAt).toLocaleString()) + '</p>' +
       '<div class="item-actions">' +
+      '<button type="button" class="secondary" data-action="extract-note">Extract tasks</button>' +
       '<button type="button" class="secondary" data-action="edit-note">Edit</button>' +
       '<button type="button" class="danger" data-action="delete-note">Delete</button>' +
       '</div></li>';
@@ -292,6 +294,67 @@ function startEditNote(itemEl, note) {
   itemEl.querySelector('[data-field="title"]').focus();
 }
 
+function setNotesStatus(text) {
+  var statusEl = el('notes-status');
+  statusEl.textContent = text;
+  statusEl.hidden = false;
+}
+
+/* "Extract tasks" on one note: agent first (model, else rules), then
+   write only tasks that are not already in the store for this note —
+   re-running extraction on an unchanged note creates no duplicates
+   (Requirement 6.4). Deleting a note keeps already-extracted tasks. */
+function extractTasksForNote(id, button) {
+  store.getAll('notes').then(function (notes) {
+    var note = notes.find(function (n) { return n.id === id; });
+    if (!note) return renderAll();
+    if (!window.PocketAgent) {
+      setNotesStatus('The on-device agent failed to load. Your data is unaffected.');
+      return;
+    }
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Extracting\u2026';
+    }
+    return window.PocketAgent.extractTasks(note).then(function (result) {
+      var label = result.source === 'model'
+        ? window.PocketAgent.LABEL_MODEL : window.PocketAgent.LABEL_RULES;
+      if (!result.tasks.length) {
+        setNotesStatus('No tasks found in \u201c' + note.title + '\u201d. (' + label + ')');
+        return renderAll();
+      }
+      return store.getAll('tasks').then(function (existing) {
+        var fresh = result.tasks.filter(function (t) {
+          return !existing.some(function (e) {
+            return e.sourceNoteId === t.sourceNoteId && e.title === t.title;
+          });
+        });
+        var chain = Promise.resolve();
+        fresh.forEach(function (t) {
+          chain = chain.then(function () {
+            return store.add('tasks', {
+              id: newId(), title: t.title, done: false,
+              dueDate: t.dueDate || null, sourceNoteId: t.sourceNoteId,
+              createdAt: nowIso()
+            });
+          });
+        });
+        return chain.then(function () {
+          if (fresh.length === 0) {
+            setNotesStatus('No new tasks \u2014 \u201c' + note.title +
+              '\u201d was already extracted. (' + label + ')');
+          } else {
+            setNotesStatus('Extracted ' + fresh.length + ' task' +
+              (fresh.length === 1 ? '' : 's') + ' from \u201c' + note.title +
+              '\u201d. (' + label + ')');
+          }
+          return renderAll();
+        });
+      });
+    });
+  });
+}
+
 function wireEvents() {
   el('note-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -343,7 +406,9 @@ function wireEvents() {
     var id = itemEl && itemEl.getAttribute('data-id');
     if (!id) return;
     var action = button.getAttribute('data-action');
-    if (action === 'delete-note') {
+    if (action === 'extract-note') {
+      extractTasksForNote(id, button);
+    } else if (action === 'delete-note') {
       store.remove('notes', id).then(renderAll);
     } else if (action === 'edit-note') {
       store.getAll('notes').then(function (notes) {
@@ -395,12 +460,36 @@ function wireEvents() {
     store.remove('events', id).then(renderAll);
   });
 
-  /* Day 3 wires the real briefing. Until then, say so honestly. */
+  /* Day 3: the real briefing — overdue + today's tasks and today's
+     events, composed on-device (model-first, rule fallback), always
+     labeled with its source. */
   el('briefing-button').addEventListener('click', function () {
-    el('briefing-text').textContent =
-      'The on-device agent arrives on Day 3. It will read today\u2019s tasks ' +
-      'and events and compose this briefing on the device.';
-    el('briefing-source').hidden = true;
+    var today = todayDateString();
+    Promise.all([store.getAll('tasks'), store.getAll('events')]).then(function (results) {
+      var tasks = results[0];
+      var events = results[1];
+      var overdue = tasks.filter(function (t) {
+        return !t.done && t.dueDate && t.dueDate < today;
+      });
+      var dueToday = tasks.filter(function (t) {
+        return !t.done && t.dueDate === today;
+      });
+      var todaysEvents = events.filter(function (e) { return e.date === today; });
+      if (!window.PocketAgent) {
+        el('briefing-text').textContent =
+          'The on-device agent failed to load. Your data is unaffected.';
+        el('briefing-source').hidden = true;
+        return;
+      }
+      return window.PocketAgent.composeBriefing({
+        date: today, overdue: overdue, today: dueToday, events: todaysEvents
+      }).then(function (result) {
+        el('briefing-text').textContent = result.text;
+        el('briefing-source').textContent = result.source === 'model'
+          ? window.PocketAgent.LABEL_MODEL : window.PocketAgent.LABEL_RULES;
+        el('briefing-source').hidden = false;
+      });
+    });
   });
 }
 

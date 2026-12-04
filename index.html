@@ -26,8 +26,7 @@
 
 <section id="briefing-panel" class="briefing-panel" aria-label="Daily briefing">
   <h2>Daily briefing</h2>
-  <p id="briefing-text">The on-device agent arrives on Day 3. Tap &ldquo;Today&rsquo;s briefing&rdquo; then to get
-  today&rsquo;s to-dos and schedule in one place.</p>
+  <p id="briefing-text">Tap &ldquo;Today&rsquo;s briefing&rdquo; to get today&rsquo;s to-dos and schedule in one place.</p>
   <p id="briefing-source" class="briefing-source" hidden></p>
 </section>
 
@@ -43,6 +42,7 @@
     </form>
     <ul id="notes-list" class="item-list"></ul>
     <p class="empty-state" id="notes-empty" hidden>No notes yet. Add your first one above.</p>
+    <p id="notes-status" class="briefing-source" hidden></p>
   </section>
 
   <section class="column" aria-labelledby="tasks-heading">
@@ -79,6 +79,7 @@
   Nothing is sent to any server.</p>
 </footer>
 
+<script src="agent.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

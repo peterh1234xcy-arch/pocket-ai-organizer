@@ -3,8 +3,8 @@
    first online visit (Requirement 2.2). No build step, no dependencies.
    Bump CACHE_NAME on Day 3/4 when the shell files change. */
 
-var CACHE_NAME = 'pocket-ai-organizer-v1';
-var SHELL = ['./', 'index.html', 'style.css', 'app.js'];
+var CACHE_NAME = 'pocket-ai-organizer-v2';
+var SHELL = ['./', 'index.html', 'style.css', 'app.js', 'agent.js'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(

@@ -37,37 +37,42 @@ in Kiro on the author's machine. Each task references its requirements.
 - [x] Fresh-load persistence check: add one item per column, reload, verify
 - [x] Offline check: load once online, go offline, reload, verify CRUD works
 
-## Day 3 — Tue Dec 1: on-device agent
+## Day 3 — Tue Dec 1: on-device agent (built Dec 3, locally — Kiro still suspended)
 
-- [ ] `agent.js`: WebLLM engine, lazy load on first use, model
-      `Llama-3.2-1B-Instruct-q4f16_1-MLC` (confirm id on first load)
+- [x] `agent.js`: WebLLM engine, lazy load on first use, model
+      `Llama-3.2-1B-Instruct-q4f16_1-MLC` (id confirmed in the
+      `@mlc-ai/web-llm@0.2.89` bundle and on Hugging Face, Dec 3)
       _Requirements: 7.2_
-- [ ] `agent.js`: rule-based task extractor (checkbox lines, `TODO:`,
+- [x] `agent.js`: rule-based task extractor (checkbox lines, `TODO:`,
       dated phrases) with de-duplication on `(title, sourceNoteId)`
       _Requirements: 6.1, 6.2, 6.3, 6.4_
-- [ ] "Extract tasks" button per note, wired to model-first with rule
+- [x] "Extract tasks" button per note, wired to model-first with rule
       fallback on parse failure
       _Requirements: 6.1, 6.2, 6.3, 6.4_
-- [ ] "Today's briefing" button: overdue + today's tasks and today's
+- [x] "Today's briefing" button: overdue + today's tasks and today's
       events, model-first with rule fallback
       _Requirements: 7.1, 7.2, 7.3_
-- [ ] Source labeling on every agent output ("On-device model" /
+- [x] Source labeling on every agent output ("On-device model" /
       "Rule-based summary — on-device model not loaded")
       _Requirements: 7.2, 7.3_
-- [ ] Agent checks: extract 2 action items (expect 2 tasks, no duplicates
+- [x] Agent checks: extract 2 action items (expect 2 tasks, no duplicates
       on re-run); briefing unloaded (rule label); briefing loaded
-      (model label)
+      (model label) — run headless Dec 3, 38/38 passed (23 Day 2 re-run
+      + agent checks); model path verified via a stub-engine test seam,
+      real weight download not exercised in checks
 
-## Day 4 — Wed Dec 2: polish + deploy
+## Day 4 — Wed Dec 2: polish + deploy (polish done Dec 3, locally; deploy pending push)
 
-- [ ] Polish pass: empty states, error banner when IndexedDB is
+- [x] Polish pass: empty states, error banner when IndexedDB is
       unavailable, model-unavailable status on `file://`
       _Requirements: 2.3, 9.2_
 - [ ] Deploy to GitHub Pages; verify the public link loads and runs
+      (NOT done — needs the push first; deploy after the author says
+      "推上去")
       _Requirements: 9.1_
-- [ ] Finalize README (live demo link, demo video link placeholder)
-- [ ] Finalize `docs/kiro-usage.md` with what Kiro actually did
-- [ ] Confirm the repo root contains `.kiro/` and it is not in
+- [x] Finalize README (live demo link, demo video link placeholder)
+- [x] Finalize `docs/kiro-usage.md` with what Kiro actually did
+- [x] Confirm the repo root contains `.kiro/` and it is not in
       `.gitignore`
 
 ## Day 5 — Thu Dec 3: demo video + Devpost draft
